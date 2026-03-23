@@ -10,7 +10,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-full">
-      <Header />
+      <Header categories={categories} hasNewTools={newTools.length > 0} />
 
       {/* Hero */}
       <section className="py-20 px-6">

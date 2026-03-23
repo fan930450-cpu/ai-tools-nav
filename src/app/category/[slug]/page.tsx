@@ -6,6 +6,7 @@ import {
   getCategories,
   getCategoryBySlug,
   getToolsByCategory,
+  getNewTools,
 } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -39,7 +40,7 @@ export default async function CategoryPage({
   if (!category) {
     return (
       <div className="flex flex-col min-h-full">
-        <Header />
+        <Header categories={getCategories()} hasNewTools={getNewTools().length > 0} />
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-2xl font-bold mb-2">分类未找到</h1>
@@ -55,7 +56,7 @@ export default async function CategoryPage({
 
   return (
     <div className="flex flex-col min-h-full">
-      <Header />
+      <Header categories={getCategories()} hasNewTools={getNewTools().length > 0} />
 
       <div className="max-w-6xl mx-auto px-6 py-8 w-full">
         {/* Breadcrumb */}
