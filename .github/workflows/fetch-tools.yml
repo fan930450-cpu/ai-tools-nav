@@ -1,0 +1,49 @@
+name: 每日更新 AI 工具
+
+on:
+  schedule:
+    - cron: "0 8 * * *" # 每天 UTC 8:00（北京时间 16:00）
+  workflow_dispatch: # 支持手动触发
+
+jobs:
+  fetch-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 安装 tsx
+        run: npm install -g tsx
+
+      - name: 拉取新工具
+        env:
+          PRODUCTHUNT_TOKEN: ${{ secrets.PRODUCTHUNT_TOKEN }}
+        run: tsx scripts/fetch-new-tools.ts
+
+      - name: 检查是否有变更
+        id: changes
+        run: |
+          if git diff --quiet src/data/tools.json; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 提交并推送
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/tools.json
+          git commit -m "chore: 自动更新 AI 工具数据 $(date +%Y-%m-%d)"
+          git push

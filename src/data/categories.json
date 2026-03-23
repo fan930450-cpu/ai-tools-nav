@@ -1,0 +1,65 @@
+[
+  {
+    "id": "chat",
+    "name": "对话聊天",
+    "slug": "chat",
+    "description": "智能对话助手，回答问题、头脑风暴、日常陪伴",
+    "icon": "💬"
+  },
+  {
+    "id": "coding",
+    "name": "AI 编程",
+    "slug": "coding",
+    "description": "代码生成、调试、补全，提升开发效率",
+    "icon": "💻"
+  },
+  {
+    "id": "image",
+    "name": "图像生成",
+    "slug": "image",
+    "description": "文生图、图像编辑、风格转换",
+    "icon": "🎨"
+  },
+  {
+    "id": "video",
+    "name": "视频生成",
+    "slug": "video",
+    "description": "AI 视频创作、剪辑、特效",
+    "icon": "🎬"
+  },
+  {
+    "id": "audio",
+    "name": "音频/音乐",
+    "slug": "audio",
+    "description": "AI 音乐创作、语音合成、音频处理",
+    "icon": "🎵"
+  },
+  {
+    "id": "writing",
+    "name": "AI 写作",
+    "slug": "writing",
+    "description": "文案生成、内容创作、文本润色",
+    "icon": "✍️"
+  },
+  {
+    "id": "search",
+    "name": "AI 搜索",
+    "slug": "search",
+    "description": "智能搜索引擎，AI 驱动的信息检索",
+    "icon": "🔍"
+  },
+  {
+    "id": "design",
+    "name": "AI 设计",
+    "slug": "design",
+    "description": "UI 设计、平面设计、创意设计辅助",
+    "icon": "🎯"
+  },
+  {
+    "id": "productivity",
+    "name": "效率工具",
+    "slug": "productivity",
+    "description": "自动化、翻译、总结、办公效率提升",
+    "icon": "⚡"
+  }
+]
